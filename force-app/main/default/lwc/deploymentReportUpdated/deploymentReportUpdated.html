@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Deployment Report">
+        <div class="slds-m-around_medium">
+            <lightning-combobox
+                name="user"
+                label="Select User"
+                options={users}
+                value={selectedUserId}
+                placeholder="Select a user"
+                onchange={handleUserChange}>
+            </lightning-combobox>
+
+            <template if:true={selectedUserId}>
+                <div class="slds-m-top_medium">
+                    <canvas class="chart"></canvas>
+                </div>
+
+                <lightning-datatable
+                    key-field="Id"
+                    data={deployments}
+                    columns={columns}>
+                </lightning-datatable>
+            </template>
+        </div>
+    </lightning-card>
+</template>
